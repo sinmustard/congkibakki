@@ -326,7 +326,7 @@ const CONFIG = {
         <div class="flag-pole">
           <div id="flagWhite" class="flag-cloth white">백기</div>
         </div>
-        <div style="margin-top: 6px; font-size: 12px; font-weight: bold;">백기 <span class="key-hint">Enter 올려</span> <span class="key-hint">Shift 내려</span></div>
+        <div style="margin-top: 6px; font-size: 12px; font-weight: bold;">백기 <span class="key-hint">↑ 올려</span> <span class="key-hint">↓ 내려</span></div>
       </div>
     </div>
 
@@ -336,8 +336,8 @@ const CONFIG = {
         <button class="control-btn btn-blue" onclick="controlFlag('blue', 'down')">🔵 청기 내려<span class="key-hint">S 키</span></button>
       </div>
       <div class="control-col">
-        <button class="control-btn btn-white" onclick="controlFlag('white', 'up')">⚪ 백기 올려<span class="key-hint">Enter 키</span></button>
-        <button class="control-btn btn-white" onclick="controlFlag('white', 'down')">⚪ 백기 내려<span class="key-hint">Shift 키</span></button>
+        <button class="control-btn btn-white" onclick="controlFlag('white', 'up')">⚪ 백기 올려<span class="key-hint">↑ 키</span></button>
+        <button class="control-btn btn-white" onclick="controlFlag('white', 'down')">⚪ 백기 내려<span class="key-hint">↓ 키</span></button>
       </div>
     </div>
 
@@ -602,14 +602,12 @@ const CONFIG = {
     if (e.key.toLowerCase() === "w") controlFlag("blue", "up");
     if (e.key.toLowerCase() === "s") controlFlag("blue", "down");
     
-    // 백기 올리기 (Enter)
-    if (e.key === "Enter") {
+    // 백기 올리기 / 내리기 (방향키 ↑, ↓) — 화면이 스크롤되지 않게 막는다
+    if (e.key === "ArrowUp") {
       e.preventDefault(); 
       controlFlag("white", "up");
     }
-    
-    // 💡 백기 내리기 (왼쪽/오른쪽 어떤 Shift든 감지!)
-    if (e.key === "Shift") {
+    if (e.key === "ArrowDown") {
       e.preventDefault(); 
       controlFlag("white", "down");
     }
