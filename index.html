@@ -721,9 +721,9 @@ const CONFIG = {
       };
 
       const [normalData, extremeData, hardData] = await Promise.all([
-        fetchSafeTable('rankings'),
-        fetchSafeTable('rankings_extreme'),
-        fetchSafeTable('rankings_hard') 
+        fetchSafeTable('cgbg_normal'),
+        fetchSafeTable('cgbg_extreme'),
+        fetchSafeTable('cgbg_hard') 
       ]);
 
       cachedNormalData = normalData;
@@ -782,9 +782,9 @@ const CONFIG = {
       saveBtn.disabled = true;
       saveBtn.textContent = "등록 중...";
       
-      let targetTable = 'rankings';
-      if (gameModePlayed === "extreme") targetTable = 'rankings_extreme';
-      if (gameModePlayed === "hard") targetTable = 'rankings_hard';
+      let targetTable = 'cgbg_normal';
+      if (gameModePlayed === "extreme") targetTable = 'cgbg_extreme';
+      if (gameModePlayed === "hard") targetTable = 'cgbg_hard';
 
       const { error } = await supabaseClient
         .from(targetTable) 
@@ -792,8 +792,8 @@ const CONFIG = {
 
       if (error) {
         if (gameModePlayed === "hard") {
-          console.warn("rankings_hard 테이블이 확인되지 않아 rankings(기본) 테이블로 우회 등록합니다.");
-          await supabaseClient.from('rankings').insert([{ name: `${name} (하드)`, score: lastScore }]);
+          console.warn("cgbg_hard 테이블이 확인되지 않아 cgbg_normal(기본) 테이블로 우회 등록합니다.");
+          await supabaseClient.from('cgbg_normal').insert([{ name: `${name} (하드)`, score: lastScore }]);
         } else {
           throw error;
         }
