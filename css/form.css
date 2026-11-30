@@ -1,0 +1,13 @@
+/* 랭킹 등록 입력창/버튼 */
+input { 
+  padding: 10px 12px; 
+  border: 2px solid #E5E0D4; 
+  border-radius: 10px; 
+  font-size: 15px; 
+  width: 55%; 
+  margin-right: 6px; 
+  background: rgba(255,255,255,0.9);
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
+button.save-btn { padding: 10px 18px; border: none; border-radius: 10px; background: var(--accent); color: #fff; font-size: 15px; font-weight: bold; cursor: pointer; touch-action: manipulation; }

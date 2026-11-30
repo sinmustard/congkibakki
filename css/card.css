@@ -1,0 +1,17 @@
+/* 카드 컨테이너, 하트(목숨) 표시 */
+.card { 
+  background: var(--card); 
+  backdrop-filter: blur(6px); 
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 20px; 
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); 
+  padding: 24px; 
+  width: 100%; 
+  max-width: 440px; 
+  text-align: center; 
+  z-index: 2; 
+  margin-bottom: 16px;
+}
+
+#heartBox { font-size: 24px; margin-bottom: 12px; letter-spacing: 4px; display: none; }

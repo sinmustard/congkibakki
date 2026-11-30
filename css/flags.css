@@ -1,0 +1,35 @@
+/* 깃발(청기/백기), 깃발 클릭 이스터에그 팝업 */
+.flag-container { display: flex; justify-content: space-around; align-items: flex-end; height: 120px; margin: 15px 0; background: rgba(0, 0, 0, 0.04); border-radius: 12px; padding: 10px; }
+.flag-pole-wrapper { display: flex; flex-direction: column; align-items: center; position: relative; cursor: pointer; } 
+.flag-pole { width: 6px; height: 75px; background: #8E8272; position: relative; border-radius: 3px; }
+.flag-cloth { width: 46px; height: 32px; position: absolute; left: 6px; top: 43px; transition: top 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.1s ease; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 11px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.flag-cloth.up { top: 5px; }
+.flag-cloth.blue { background: #3B82F6; color: white; }
+.flag-cloth.white { background: #ffffff; color: #22335C; border: 1px solid #CBD5E1; }
+
+.egg-popup {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translate(-50%, 0) scale(0);
+  font-size: 34px;
+  font-weight: 900;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff, 0 4px 10px rgba(0,0,0,0.25);
+}
+#egg-blue { color: #1E40AF; } 
+#egg-white { color: #EA580C; } 
+
+.egg-popup.show {
+  animation: bounce-up 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes bounce-up {
+  0% { transform: translate(-50%, 0) scale(0.3); opacity: 0; }
+  30% { transform: translate(-50%, -60px) scale(1.4); opacity: 1; }
+  80% { transform: translate(-50%, -85px) scale(1.1); opacity: 1; }
+  100% { transform: translate(-50%, -100px) scale(0.9); opacity: 0; }
+}
+
+.flag-label { margin-top: 6px; font-size: 12px; font-weight: bold; }

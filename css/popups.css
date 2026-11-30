@@ -1,0 +1,69 @@
+/* 하드/익스트림 모드 팝업 및 익스트림 배경 깜빡임 */
+.speed-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: rgba(0, 0, 0, 0.95);
+  color: #FF3B30; 
+  padding: 22px 36px;
+  border-radius: 16px;
+  font-size: 26px;
+  font-weight: 900;
+  z-index: 9999; 
+  pointer-events: none;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(255, 59, 48, 0.6);
+  border: 3px solid #FF3B30; 
+  opacity: 0;
+  white-space: nowrap;
+}
+.speed-popup.show {
+  animation: speed-pop-shake 2.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes speed-pop-shake {
+  0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0; }
+  10% { transform: translate(-50%, -50%) scale(1.15) rotate(-3deg); opacity: 1; }
+  15% { transform: translate(-50%, -50%) scale(1.0) rotate(3deg); }
+  20% { transform: translate(-50%, -50%) scale(1.0) rotate(-2deg); }
+  25% { transform: translate(-50%, -50%) scale(1.0) rotate(2deg); }
+  30% { transform: translate(-50%, -50%) scale(1.0) rotate(-1deg); }
+  80% { transform: translate(-50%, -50%) scale(1.0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+}
+
+.extreme-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: #ff3b30;
+  color: #ffffff;
+  padding: 30px 45px;
+  border-radius: 20px;
+  font-size: 26px;
+  font-weight: 900;
+  z-index: 10000;
+  pointer-events: none;
+  text-align: center;
+  box-shadow: 0 0 50px rgba(255, 59, 48, 0.8), inset 0 0 15px rgba(255, 255, 255, 0.5);
+  border: 4px solid #ffffff;
+  opacity: 0;
+  white-space: nowrap;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.extreme-popup.show {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  animation: extreme-shake 0.1s infinite alternate;
+}
+@keyframes extreme-shake {
+  0% { transform: translate(-52%, -50%) scale(1) rotate(-1deg); }
+  100% { transform: translate(-48%, -50%) scale(1) rotate(1deg); }
+}
+
+@keyframes extreme-flash {
+  0% { background-color: #111827; } 
+  100% { background-color: #450a0a; } 
+}

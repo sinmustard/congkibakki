@@ -17,259 +17,15 @@ const CONFIG = {
   supabaseKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9panNybGJ6eG93bGF4em1zeHB0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQwMTYwMTUsImV4cCI6MjA5OTU5MjAxNX0.76pOHZIZQnJfIvwJOGBy49xbL4loAmKBJYQcV9SSo4U"
 };
 </script>
-<style>
-  :root { --accent: #4F46E5; --ink: #22335C; --sub: #6B7690; --bg: #FAF8F2; --card: rgba(255, 255, 255, 0.88); }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  
-  body { 
-    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; 
-    color: var(--ink); 
-    min-height: 100vh; 
-    display: flex; 
-    flex-direction: column; 
-    align-items: center; 
-    justify-content: center; 
-    padding: 24px 16px;
-    position: relative; 
-    overflow-x: hidden;
-    
-    background-color: #f1f5f9; 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-
-    -webkit-user-select: none;
-    user-select: none;
-  }
-
-  h1 { font-size: 32px; margin-top: 8px; text-shadow: 0 2px 4px rgba(255,255,255,0.8); color: #1e293b; transition: all 0.3s; }
-  .subtitle { color: #475569; font-weight: bold; margin: 6px 0 10px; text-shadow: 0 1px 3px rgba(255,255,255,0.8); transition: all 0.3s; }
-  
-  .card { 
-    background: var(--card); 
-    backdrop-filter: blur(6px); 
-    -webkit-backdrop-filter: blur(6px);
-    border-radius: 20px; 
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); 
-    padding: 24px; 
-    width: 100%; 
-    max-width: 440px; 
-    text-align: center; 
-    z-index: 2; 
-    margin-bottom: 16px;
-  }
-  
-  #heartBox { font-size: 24px; margin-bottom: 12px; letter-spacing: 4px; display: none; }
-
-  #arena { height: 110px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; color: #fff; cursor: pointer; user-select: none; background: var(--accent); transition: background .1s; padding: 10px; line-height: 1.4; box-shadow: inset 0 -4px 0 rgba(0,0,0,0.15); touch-action: manipulation; }
-  #arena.wait { background: #E05B5B; }
-  #arena.go { background: #27B85B; }
-
-  #timerBar { width: 100%; height: 8px; background: rgba(0, 0, 0, 0.1); border-radius: 4px; margin-top: 12px; overflow: hidden; display: none; }
-  #timerProgress { width: 100%; height: 100%; background: var(--accent); transition: width 0.05s linear; }
-
-  .flag-container { display: flex; justify-content: space-around; align-items: flex-end; height: 120px; margin: 15px 0; background: rgba(0, 0, 0, 0.04); border-radius: 12px; padding: 10px; }
-  .flag-pole-wrapper { display: flex; flex-direction: column; align-items: center; position: relative; cursor: pointer; } 
-  .flag-pole { width: 6px; height: 75px; background: #8E8272; position: relative; border-radius: 3px; }
-  .flag-cloth { width: 46px; height: 32px; position: absolute; left: 6px; top: 43px; transition: top 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.1s ease; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 11px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-  .flag-cloth.up { top: 5px; }
-  .flag-cloth.blue { background: #3B82F6; color: white; }
-  .flag-cloth.white { background: #ffffff; color: #22335C; border: 1px solid #CBD5E1; }
-
-  .egg-popup {
-    position: absolute;
-    top: 10px;
-    left: 50%;
-    transform: translate(-50%, 0) scale(0);
-    font-size: 34px;
-    font-weight: 900;
-    pointer-events: none;
-    z-index: 10;
-    opacity: 0;
-    text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff, 0 4px 10px rgba(0,0,0,0.25);
-  }
-  #egg-blue { color: #1E40AF; } 
-  #egg-white { color: #EA580C; } 
-
-  .egg-popup.show {
-    animation: bounce-up 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-  }
-  @keyframes bounce-up {
-    0% { transform: translate(-50%, 0) scale(0.3); opacity: 0; }
-    30% { transform: translate(-50%, -60px) scale(1.4); opacity: 1; }
-    80% { transform: translate(-50%, -85px) scale(1.1); opacity: 1; }
-    100% { transform: translate(-50%, -100px) scale(0.9); opacity: 0; }
-  }
-
-  .speed-popup {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0);
-    background: rgba(0, 0, 0, 0.95);
-    color: #FF3B30; 
-    padding: 22px 36px;
-    border-radius: 16px;
-    font-size: 26px;
-    font-weight: 900;
-    z-index: 9999; 
-    pointer-events: none;
-    text-align: center;
-    box-shadow: 0 0 40px rgba(255, 59, 48, 0.6);
-    border: 3px solid #FF3B30; 
-    opacity: 0;
-    white-space: nowrap;
-  }
-  .speed-popup.show {
-    animation: speed-pop-shake 2.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-  }
-
-  @keyframes speed-pop-shake {
-    0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0; }
-    10% { transform: translate(-50%, -50%) scale(1.15) rotate(-3deg); opacity: 1; }
-    15% { transform: translate(-50%, -50%) scale(1.0) rotate(3deg); }
-    20% { transform: translate(-50%, -50%) scale(1.0) rotate(-2deg); }
-    25% { transform: translate(-50%, -50%) scale(1.0) rotate(2deg); }
-    30% { transform: translate(-50%, -50%) scale(1.0) rotate(-1deg); }
-    80% { transform: translate(-50%, -50%) scale(1.0) rotate(0deg); opacity: 1; }
-    100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
-  }
-
-  .extreme-popup {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0);
-    background: #ff3b30;
-    color: #ffffff;
-    padding: 30px 45px;
-    border-radius: 20px;
-    font-size: 26px;
-    font-weight: 900;
-    z-index: 10000;
-    pointer-events: none;
-    text-align: center;
-    box-shadow: 0 0 50px rgba(255, 59, 48, 0.8), inset 0 0 15px rgba(255, 255, 255, 0.5);
-    border: 4px solid #ffffff;
-    opacity: 0;
-    white-space: nowrap;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  }
-  .extreme-popup.show {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 1;
-    animation: extreme-shake 0.1s infinite alternate;
-  }
-  @keyframes extreme-shake {
-    0% { transform: translate(-52%, -50%) scale(1) rotate(-1deg); }
-    100% { transform: translate(-48%, -50%) scale(1) rotate(1deg); }
-  }
-
-  @keyframes extreme-flash {
-    0% { background-color: #111827; } 
-    100% { background-color: #450a0a; } 
-  }
-
-  .control-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
-  .control-col { display: flex; flex-direction: column; gap: 8px; }
-  .control-btn { padding: 10px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform 0.1s, opacity 0.1s; box-shadow: 0 2px 4px rgba(0,0,0,0.05); touch-action: manipulation; }
-  .control-btn:active { transform: scale(0.95); }
-  .control-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  .btn-blue { background: #3B82F6; color: white; }
-  .btn-white { background: #ffffff; color: #22335C; border: 1px solid #CBD5E1; }
-  .key-hint { font-size: 10px; opacity: 0.8; margin-top: 3px; font-family: monospace; background: rgba(0,0,0,0.1); padding: 1px 4px; border-radius: 3px; }
-
-  .big { font-size: 28px; font-weight: 800; color: var(--accent); margin: 14px 0 4px; }
-  .hint { color: var(--sub); font-size: 13px; margin-top: 10px; }
-  
-  input { 
-    padding: 10px 12px; 
-    border: 2px solid #E5E0D4; 
-    border-radius: 10px; 
-    font-size: 15px; 
-    width: 55%; 
-    margin-right: 6px; 
-    background: rgba(255,255,255,0.9);
-    -webkit-user-select: text !important;
-    user-select: text !important;
-  }
-  button.save-btn { padding: 10px 18px; border: none; border-radius: 10px; background: var(--accent); color: #fff; font-size: 15px; font-weight: bold; cursor: pointer; touch-action: manipulation; }
-  
-  #rankCard { margin-top: 0; padding: 16px 20px; }
-  #rankCard h2 { font-size: 18px; margin-bottom: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
-  #rankCard h2::after { content: '🔽'; font-size: 12px; transition: transform 0.3s; }
-  #rankCard.open h2::after { transform: rotate(180deg); }
-
-  .mini-rank { margin-top: 10px; font-size: 14px; color: var(--sub); font-weight: bold; background: rgba(0,0,0,0.03); padding: 6px; border-radius: 8px; }
-  .mini-rank b { color: var(--accent); }
-  .open .mini-rank { display: none; }
-
-  .rank-tabs {
-    display: flex;
-    justify-content: space-around;
-    margin-top: 14px;
-    border-bottom: 2px solid rgba(0, 0, 0, 0.05);
-  }
-  .rank-tab {
-    flex: 1;
-    padding: 8px 4px;
-    font-size: 13px;
-    font-weight: bold;
-    color: var(--sub);
-    cursor: pointer;
-    transition: all 0.2s ease;
-    border-bottom: 3px solid transparent;
-    margin-bottom: -2px;
-  }
-  .rank-tab.active {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
-
-  .rank-content { 
-    max-height: 0; 
-    overflow: hidden; 
-    transition: max-height 0.3s ease-out, margin-top 0.3s; 
-    opacity: 0;
-  }
-  .open .rank-content { 
-    max-height: 300px; 
-    margin-top: 12px; 
-    opacity: 1;
-  }
-
-  .rank-column {
-    background: rgba(0, 0, 0, 0.03);
-    border-radius: 12px;
-    padding: 12px;
-    border: 1px solid rgba(0, 0, 0, 0.06);
-    text-align: left;
-    display: none; 
-  }
-  .rank-column.active {
-    display: block; 
-  }
-  .rank-column ol {
-    padding-left: 20px;
-  }
-  .rank-column li {
-    padding: 5px 0;
-    border-bottom: 1px dashed rgba(0,0,0,0.08);
-    font-size: 13px;
-  }
-  .rank-column li:last-child {
-    border-bottom: none;
-  }
-  .rank-column li b {
-    color: var(--accent);
-  }
-  
-  footer { margin-top: 22px; color: #475569; font-size: 12px; font-weight: bold; text-shadow: 0 1px 2px rgba(255,255,255,0.8); }
-  footer span { transition: color 0.2s, text-shadow 0.2s; }
-  footer span:hover { color: #EF4444; text-shadow: 0 0 8px rgba(239, 68, 68, 0.4); }
-</style>
+<!-- 스타일 (CSS 모듈) -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/card.css">
+<link rel="stylesheet" href="css/arena.css">
+<link rel="stylesheet" href="css/flags.css">
+<link rel="stylesheet" href="css/popups.css">
+<link rel="stylesheet" href="css/controls.css">
+<link rel="stylesheet" href="css/form.css">
+<link rel="stylesheet" href="css/ranking.css">
 
 <script>
   window.addEventListener('error', function(e) {
@@ -319,14 +75,14 @@ const CONFIG = {
         <div class="flag-pole">
           <div id="flagBlue" class="flag-cloth blue">청기</div>
         </div>
-        <div style="margin-top: 6px; font-size: 12px; font-weight: bold;">청기 <span class="key-hint">W 올려</span> <span class="key-hint">S 내려</span></div>
+        <div class="flag-label">청기 <span class="key-hint">W 올려</span> <span class="key-hint">S 내려</span></div>
       </div>
       <div class="flag-pole-wrapper" onclick="playEasterEgg('white', '징🔔')">
         <div id="egg-white" class="egg-popup">징</div>
         <div class="flag-pole">
           <div id="flagWhite" class="flag-cloth white">백기</div>
         </div>
-        <div style="margin-top: 6px; font-size: 12px; font-weight: bold;">백기 <span class="key-hint">↑ 올려</span> <span class="key-hint">↓ 내려</span></div>
+        <div class="flag-label">백기 <span class="key-hint">↑ 올려</span> <span class="key-hint">↓ 내려</span></div>
       </div>
     </div>
 
